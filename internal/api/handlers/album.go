@@ -62,7 +62,7 @@ func (albumHandler *AlbumHandler) GetSongsByAlbumId(c *gin.Context) {
 }
 
 func (albumHandler *AlbumHandler) AddAlbum(c *gin.Context) {
-	var album models.Album
+	var album models.AlbumDTO
 
 	err := c.ShouldBindJSON(&album)
 	if err != nil {
@@ -114,7 +114,7 @@ func (albumHandler *AlbumHandler) DeleteAlbumById(c *gin.Context) {
 	}
 
 	if !hasDeletedDocuments {
-		c.JSON(http.StatusNotFound, models.CreateResponseMessage("No albums found id "+id))
+		c.JSON(http.StatusNotFound, models.CreateResponseMessage("No album found with id "+id))
 		return
 	}
 

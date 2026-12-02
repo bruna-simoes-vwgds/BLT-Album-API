@@ -1,7 +1,7 @@
-{"_id":{"$oid":"69de26e477a1a338ce45f8e9"},"song_id":"thriller","song_name":"Thriller","artist_name":"Michael Jackson","date_launched":"1982-12-30","date_altered":"2000-12-12","song_length":"00:05:57"}
-{"_id":{"$oid":"69de26e477a1a338ce45f8ed"},"song_id":"billie_jean","song_name":"Billie Jean","artist_name":"Michael Jackson","date_launched":"1983-01-02","date_altered":"2001-01-01","song_length":"00:04:54"}
-{"_id":{"$oid":"69de26e477a1a338ce45f8ea"},"song_id":"enter_sandman","song_name":"Enter Sandman","artist_name":"Metallica","date_launched":"1991-08-12","date_altered":"2005-05-14","song_length":"00:05:32"}
-{"_id":{"$oid":"69de26e477a1a338ce45f8eb"},"song_id":"without_me","song_name":"Without Me","artist_name":"Eminem","date_launched":"2000-05-23","date_altered":"2024-06-02","song_length":"00:04:50"}
-{"_id":{"$oid":"69de26e477a1a338ce45f8f0"},"song_id":"berghain","song_name":"Berghain","artist_name":"Rosalía","date_launched":"2025-10-25","date_altered":"2026-03-14","song_length":"00:02:59"}
-{"_id":{"$oid":"69de26e477a1a338ce45f8ec"},"song_id":"despecha","song_name":"Despechá","artist_name":"Rosalía","date_launched":"2022-03-18","date_altered":"2026-03-14","song_length":"00:03:20"}
-{"_id":{"$oid":"69de26e477a1a338ce45f8ef"},"song_id":"clint_eastwood","song_name":"Clint Eastwood","artist_name":"Gorillaz","date_launched":"2001-03-05","date_altered":"2024-06-02","song_length":"00:04:27"}
+{"_id":{"$oid":"69de26e477a1a338ce45f8e9"},"song_id":"thriller","song_name":"Thriller","artist_name":"Michael Jackson","date_launched":"1982-12-30 12:58:30","date_altered":"2000-12-12 11:38:07","song_length":"00:05:57"}
+{"_id":{"$oid":"69de26e477a1a338ce45f8ed"},"song_id":"billie_jean","song_name":"Billie Jean","artist_name":"Michael Jackson","date_launched":"1983-01-02 15:32:22","date_altered":"2001-01-01 05:26:54","song_length":"00:04:54"}
+{"_id":{"$oid":"69de26e477a1a338ce45f8ea"},"song_id":"enter_sandman","song_name":"Enter Sandman","artist_name":"Metallica","date_launched":"1991-08-12 04:55:32","date_altered":"2005-05-14 02:09:18","song_length":"00:05:32"}
+{"_id":{"$oid":"69de26e477a1a338ce45f8eb"},"song_id":"without_me","song_name":"Without Me","artist_name":"Eminem","date_launched":"2000-05-23 02:48:52","date_altered":"2024-06-02 18:57:38","song_length":"00:04:50"}
+{"_id":{"$oid":"69de26e477a1a338ce45f8f0"},"song_id":"berghain","song_name":"Berghain","artist_name":"Rosalía","date_launched":"2025-10-25 23:40:12","date_altered":"2026-03-14 03:24:34","song_length":"00:02:59"}
+{"_id":{"$oid":"69de26e477a1a338ce45f8ec"},"song_id":"despecha","song_name":"Despechá","artist_name":"Rosalía","date_launched":"2022-03-18 12:03:01","date_altered":"2026-03-14 22:21:58","song_length":"00:03:20"}
+{"_id":{"$oid":"69de26e477a1a338ce45f8ef"},"song_id":"clint_eastwood","song_name":"Clint Eastwood","artist_name":"Gorillaz","date_launched":"2001-03-05 11:46:59","date_altered":"2024-06-02 21:25:09","song_length":"00:04:27"}

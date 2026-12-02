@@ -1,4 +1,4 @@
-{"_id":{"$oid":"69de25ba77a1a338ce45f8e3"},"album_id":"thriller","album_name":"Thriller","artist_name":"Michael Jackson","date_launched":"1982-12-30","date_altered":"2000-12-12","songs":["thriller","billie_jean"]}
-{"_id":{"$oid":"69de25ba77a1a338ce45f8e4"},"album_id":"mettalica","album_name":"Metallica","artist_name":"Metallica","date_launched":"1991-08-12","date_altered":"2005-05-14","songs":["enter_sandman"]}
-{"_id":{"$oid":"69de25ba77a1a338ce45f8e5"},"album_id":"theEminemShow","album_name":"The Eminem Show","artist_name":"Eminem","date_launched":"2000-05-23","date_altered":"2024-06-02","songs":["without_me"]}
-{"_id":{"$oid":"69de25ba77a1a338ce45f8e6"},"album_id":"lux","album_name":"Lux","artist_name":"Rosalía","date_launched":"2022-03-18","date_altered":"2026-03-14","songs":["berghain","despecha"]}
+{"_id":{"$oid":"69de25ba77a1a338ce45f8e3"},"album_id":"thriller","album_name":"Thriller","artist_name":"Michael Jackson","date_launched":"1982-12-30 10:34:31","date_altered":"2000-12-12 08:16:15","songs":["thriller","billie_jean"]}
+{"_id":{"$oid":"69de25ba77a1a338ce45f8e4"},"album_id":"mettalica","album_name":"Metallica","artist_name":"Metallica","date_launched":"1991-08-12 09:47:14 ","date_altered":"2005-05-14 23:54:25","songs":["enter_sandman"]}
+{"_id":{"$oid":"69de25ba77a1a338ce45f8e5"},"album_id":"theEminemShow","album_name":"The Eminem Show","artist_name":"Eminem","date_launched":"2000-05-23 10:16:41","date_altered":"2024-06-02 17:40:53","songs":["without_me"]}
+{"_id":{"$oid":"69de25ba77a1a338ce45f8e6"},"album_id":"lux","album_name":"Lux","artist_name":"Rosalía","date_launched":"2022-03-18 09:51:48","date_altered":"2026-03-14 06:04:50","songs":["berghain","despecha"]}

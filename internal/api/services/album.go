@@ -34,9 +34,9 @@ func (albumService *AlbumService) GetAlbums(c *gin.Context) ([]models.Album, err
 	return albums, err
 }
 
-func (albumService *AlbumService) CreateNewAlbum(c *gin.Context, album models.Album) ([]string, error) {
+func (albumService *AlbumService) CreateNewAlbum(c *gin.Context, albumDTO models.AlbumDTO) ([]string, error) {
 	var songs []string
-	for _, songID := range album.Songs {
+	for _, songID := range albumDTO.Songs {
 		song, err := albumService.SongRepository.FindSongById(c, songID)
 		if err != nil {
 			return nil, err
@@ -46,9 +46,7 @@ func (albumService *AlbumService) CreateNewAlbum(c *gin.Context, album models.Al
 		}
 	}
 
-	err := albumService.AlbumRepository.CreateAlbum(c, album)
-
-	return songs, err
+	return songs, albumService.AlbumRepository.CreateAlbum(c, albumDTO.ToAlbum())
 }
 
 func (albumService *AlbumService) GetAllSongsByAlbumId(c *gin.Context, id string) ([]models.Song, error) {

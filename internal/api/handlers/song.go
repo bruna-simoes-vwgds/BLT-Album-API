@@ -56,7 +56,7 @@ func (songHandler *SongHandler) GetAllSongs(c *gin.Context) {
 }
 
 func (songHandler *SongHandler) AddSong(c *gin.Context) {
-	var song models.Song
+	var song models.SongDTO
 
 	err := c.ShouldBindJSON(&song)
 	if err != nil {
@@ -76,7 +76,7 @@ func (songHandler *SongHandler) AddSong(c *gin.Context) {
 		return
 	}
 
-	err = songHandler.Service.CreateNewSong(c, song)
+	err = songHandler.Service.CreateNewSong(c, song.ToSong())
 
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, models.CreateResponseMessage("Error occurred while creating the song: "+err.Error()))
