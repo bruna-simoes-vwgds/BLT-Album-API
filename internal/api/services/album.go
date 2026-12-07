@@ -8,11 +8,14 @@ import (
 )
 
 type AlbumService struct {
-	AlbumRepository *repositories.AlbumRepository
-	SongRepository  *repositories.SongRepository
+	AlbumRepository repositories.AlbumRepoInterface
+	SongRepository  repositories.SongRepoInterface
 }
 
-func NewAlbumService(repository *repositories.AlbumRepository, songRepository *repositories.SongRepository) *AlbumService {
+func NewAlbumService(
+	repository repositories.AlbumRepoInterface,
+	songRepository repositories.SongRepoInterface,
+) *AlbumService {
 	return &AlbumService{
 		AlbumRepository: repository,
 		SongRepository:  songRepository,

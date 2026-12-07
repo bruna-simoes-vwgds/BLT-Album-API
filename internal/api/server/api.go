@@ -8,14 +8,10 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/joho/godotenv"
-
 	"github.com/gin-gonic/gin"
 )
 
 func Run() {
-	loadEnvVariablesFromEnvFile()
-
 	router := gin.Default()
 
 	router.Use(SetContentType())
@@ -51,18 +47,5 @@ func loadEndpoints(router *gin.Engine, app *App) {
 		routes.LoadAlbumRoutes(v1, *app.AlbumHandler)
 		routes.LoadSongRoutes(v1, *app.SongHandler)
 		routes.HealthCheck(v1, handlers.GeneralHandler{})
-	}
-}
-
-// This function loads environment variables from a .env file, but only if the application is not running inside a Docker container.
-// If the application is running inside a Docker container, it assumes that the environment variables are already set and does not attempt to load them from a file.
-func loadEnvVariablesFromEnvFile() {
-	if _, err := os.Stat("/.dockerenv"); err == nil {
-		return
-	}
-
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("Error loading .env file")
 	}
 }

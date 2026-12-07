@@ -2,8 +2,6 @@ FROM mongo:latest
 
 ARG MONGO_URI
 
-ENV MONGO_URI ${MONGO_URI}
-
 COPY public.albums.json /albums.json
 COPY public.songs.json  /songs.json
 

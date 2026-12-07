@@ -9,9 +9,12 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
+//go:generate go tool counterfeiter -generate
+
 type AlbumRepository struct {
-	db         *mongo.Database
-	collection *mongo.Collection
+	RepositoryInterface AlbumRepoInterface
+	db                  *mongo.Database
+	collection          *mongo.Collection
 }
 
 func NewAlbumRepository(db *mongo.Database) *AlbumRepository {
@@ -19,6 +22,15 @@ func NewAlbumRepository(db *mongo.Database) *AlbumRepository {
 		db:         db,
 		collection: db.Collection("albums"),
 	}
+}
+
+//counterfeiter:generate . AlbumRepoInterface
+type AlbumRepoInterface interface {
+	FindAlbumById(c *gin.Context, id string) (*models.Album, error)
+	FindAlbums(c *gin.Context) ([]models.Album, error)
+	CreateAlbum(c *gin.Context, album models.Album) error
+	DeleteAlbumById(c *gin.Context, id string) (bool, error)
+	DeleteSongByIdInAlbum(c *gin.Context, id string) (int64, error)
 }
 
 func (repo *AlbumRepository) FindAlbumById(c *gin.Context, id string) (*models.Album, error) {

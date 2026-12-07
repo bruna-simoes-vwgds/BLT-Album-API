@@ -27,7 +27,7 @@ func (songHandler *SongHandler) GetSongById(c *gin.Context) {
 	song, err := songHandler.Service.GetSongById(c, id)
 
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, models.CreateResponseMessage("Error getting song: "))
+		c.JSON(http.StatusInternalServerError, models.CreateResponseMessage("Error getting song: "+err.Error()))
 		return
 	}
 

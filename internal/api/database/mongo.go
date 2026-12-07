@@ -15,7 +15,7 @@ type DBHandler struct {
 
 func (DBHandler *DBHandler) InitializeMongoDB() {
 	val, ok := os.LookupEnv("MONGO_URI")
-	if !ok {
+	if !ok || val == "" {
 		log.Fatal("MONGO_URI environment variable not set")
 	}
 

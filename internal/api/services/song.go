@@ -8,12 +8,18 @@ import (
 )
 
 type SongService struct {
-	SongRepository  *repositories.SongRepository
-	AlbumRepository *repositories.AlbumRepository
+	SongRepository  repositories.SongRepoInterface
+	AlbumRepository repositories.AlbumRepoInterface
 }
 
-func NewSongService(songRepository *repositories.SongRepository, albumRepository *repositories.AlbumRepository) *SongService {
-	return &SongService{SongRepository: songRepository, AlbumRepository: albumRepository}
+func NewSongService(
+	songRepository repositories.SongRepoInterface,
+	albumRepository repositories.AlbumRepoInterface,
+) *SongService {
+	return &SongService{
+		SongRepository:  songRepository,
+		AlbumRepository: albumRepository,
+	}
 }
 
 func (songService *SongService) GetSongById(c *gin.Context, id string) (*models.Song, error) {

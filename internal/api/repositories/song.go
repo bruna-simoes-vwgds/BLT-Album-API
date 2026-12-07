@@ -9,9 +9,12 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
+//go:generate go tool counterfeiter -generate
+
 type SongRepository struct {
-	db         *mongo.Database
-	collection *mongo.Collection
+	RepositoryInterface SongRepoInterface
+	db                  *mongo.Database
+	collection          *mongo.Collection
 }
 
 func NewSongRepository(db *mongo.Database) *SongRepository {
@@ -21,17 +24,25 @@ func NewSongRepository(db *mongo.Database) *SongRepository {
 	}
 }
 
+//counterfeiter:generate . SongRepoInterface
+type SongRepoInterface interface {
+	FindSongById(c *gin.Context, id string) (*models.Song, error)
+	GetAllSongs(c *gin.Context) ([]models.Song, error)
+	CreateSong(c *gin.Context, song models.Song) error
+	DeleteSongById(c *gin.Context, id string) (bool, error)
+}
+
 func (repo *SongRepository) FindSongById(c *gin.Context, id string) (*models.Song, error) {
 	cursor, err := repo.collection.Find(c, bson.M{"song_id": id})
 
 	if err != nil {
-		logger.Error("Error finding song by id in database: ", err)
+		logger.Errorf("Error finding song by id in database: %v", err)
 		return nil, err
 	}
 
 	var song []models.Song
 	if err = cursor.All(c, &song); err != nil {
-		logger.Error("Error iterating through song with id in database: ", err)
+		logger.Errorf("Error iterating through song with id in database: %v", err)
 		return nil, err
 	}
 
