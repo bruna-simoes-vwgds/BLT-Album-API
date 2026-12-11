@@ -47,11 +47,6 @@ func (songHandler *SongHandler) GetAllSongs(c *gin.Context) {
 		return
 	}
 
-	if len(songs) == 0 {
-		c.JSON(http.StatusNoContent, models.CreateResponseMessage("No songs found."))
-		return
-	}
-
 	c.JSON(http.StatusOK, songs)
 }
 

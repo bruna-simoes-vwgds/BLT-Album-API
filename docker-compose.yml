@@ -4,8 +4,6 @@ services:
     hostname: mongodb
     ports:
       - "27017:27017"
-    env_file:
-      - .env
     volumes:
       - ./init:/docker-entrypoint-initdb.d
       - db:/data/db
@@ -15,8 +13,6 @@ services:
       - blt_backend
 
   mongo-seed:
-    env_file:
-      - .env
     build:
       context: ./init
       dockerfile: Dockerfile

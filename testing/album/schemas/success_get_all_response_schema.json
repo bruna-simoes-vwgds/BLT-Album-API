@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "array",
+  "items": [
+    {
+      "type": "object",
+      "properties": {
+        "album_id": {
+          "type": "string"
+        },
+        "album_name": {
+          "type": "string"
+        },
+        "artist_name": {
+          "type": "string"
+        },
+        "date_launched": {
+          "type": "string"
+        },
+        "date_altered": {
+          "type": "string"
+        },
+        "songs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [ "album_id", "album_name", "artist_name", "date_launched", "date_altered", "songs" ]
+    }
+  ]
+}

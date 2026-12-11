@@ -11,9 +11,15 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-func Run() {
-	router := gin.Default()
+func Serve(router *gin.Engine) {
+	err := router.Run(":" + os.Getenv("GO_LISTENING_PORT"))
+	if err != nil {
+		log.Fatal("Error running gin server: ", err)
+		return
+	}
+}
 
+func Run(router *gin.Engine) *gin.Engine {
 	router.Use(SetContentType())
 	router.NoRoute(NotFoundError())
 
@@ -21,11 +27,7 @@ func Run() {
 	defer app.DatabaseHandler.DisconnectMongoDB()
 	loadEndpoints(router, app)
 
-	err := router.Run(":" + os.Getenv("GO_LISTENING_PORT"))
-	if err != nil {
-		log.Fatal("Error running gin server: ", err)
-		return
-	}
+	return router
 }
 
 func SetContentType() gin.HandlerFunc {

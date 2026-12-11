@@ -5,9 +5,11 @@ package fixture
 import (
 	"album-app/internal/api/database"
 	"album-app/internal/api/handlers"
-	"album-app/internal/api/repositories/repositoriesfakes"
 	"album-app/internal/api/routes"
+	"album-app/internal/api/server"
 	"album-app/internal/api/services"
+	repositoriesfakes "album-app/testing/fakes"
+	"bytes"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -17,6 +19,20 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/stretchr/testify/require"
 )
+
+func DoAPIHTTPRequestHealthcheck(method, url string) *http.Response {
+	gin.SetMode(gin.TestMode)
+	engine := gin.New()
+
+	writer := httptest.NewRecorder()
+
+	engine = server.Run(engine)
+
+	req := httptest.NewRequest(method, url, bytes.NewBufferString(""))
+	engine.ServeHTTP(writer, req)
+
+	return writer.Result()
+}
 
 func DoAPIHTTPRequest(
 	t *testing.T,
@@ -34,6 +50,8 @@ func DoAPIHTTPRequest(
 
 	dbHandler := database.DBHandler{}
 	dbHandler.InitializeMongoDB()
+
+	defer dbHandler.DisconnectMongoDB()
 
 	albumHandler := handlers.NewAlbumHandler(&dbHandler)
 	songHandler := handlers.NewSongHandler(&dbHandler)

@@ -1,10 +1,10 @@
 //go:build integration
 
-package song
+package song_test
 
 import (
 	"album-app/internal/api/models"
-	"album-app/internal/api/repositories/repositoriesfakes"
+	repositoriesfakes "album-app/testing/fakes"
 	"album-app/testing/fixture"
 	"bytes"
 	"encoding/json"

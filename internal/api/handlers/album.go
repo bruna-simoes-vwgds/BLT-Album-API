@@ -26,7 +26,10 @@ func (albumHandler *AlbumHandler) GetAlbumById(c *gin.Context) {
 	album, errAlbum := albumHandler.Service.GetAlbumById(c, id)
 
 	if errAlbum != nil {
-		c.JSON(http.StatusInternalServerError, models.CreateResponseMessage(errAlbum.Error()))
+		c.JSON(
+			http.StatusInternalServerError,
+			models.CreateResponseMessage("Error getting album: "+errAlbum.Error()),
+		)
 		return
 	}
 
@@ -42,7 +45,10 @@ func (albumHandler *AlbumHandler) GetAlbums(c *gin.Context) {
 	albums, errAlbums := albumHandler.Service.GetAlbums(c)
 
 	if errAlbums != nil {
-		c.JSON(http.StatusInternalServerError, models.CreateResponseMessage(errAlbums.Error()))
+		c.JSON(
+			http.StatusInternalServerError,
+			models.CreateResponseMessage("Error getting all albums: "+errAlbums.Error()),
+		)
 		return
 	}
 
@@ -51,10 +57,26 @@ func (albumHandler *AlbumHandler) GetAlbums(c *gin.Context) {
 
 func (albumHandler *AlbumHandler) GetSongsByAlbumId(c *gin.Context) {
 	id := c.Param("id")
-	songs, errSongs := albumHandler.Service.GetAllSongsByAlbumId(c, id)
+
+	album, errAlbum := albumHandler.Service.GetAlbumById(c, id)
+
+	if errAlbum != nil {
+		c.JSON(
+			http.StatusInternalServerError,
+			models.CreateResponseMessage("Error getting album: "+errAlbum.Error()),
+		)
+		return
+	}
+
+	if album == nil {
+		c.JSON(http.StatusNotFound, models.CreateResponseMessage("Album not found"))
+		return
+	}
+
+	songs, errSongs := albumHandler.Service.GetAllSongsByAlbumId(c, *album)
 
 	if errSongs != nil {
-		c.JSON(http.StatusInternalServerError, models.CreateResponseMessage(errSongs.Error()))
+		c.JSON(http.StatusInternalServerError, models.CreateResponseMessage("Error getting songs: "+errSongs.Error()))
 		return
 	}
 
@@ -96,12 +118,12 @@ func (albumHandler *AlbumHandler) AddAlbum(c *gin.Context) {
 			if i == len(songsNotFound)-1 {
 				response.Warning += song
 			} else {
-				response.Warning += " ,"
+				response.Warning += song + ", "
 			}
 		}
 	}
 
-	c.JSON(http.StatusOK, response)
+	c.JSON(http.StatusCreated, response)
 }
 
 func (albumHandler *AlbumHandler) DeleteAlbumById(c *gin.Context) {

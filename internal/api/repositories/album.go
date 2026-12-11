@@ -9,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
-//go:generate go tool counterfeiter -generate
+//go:generate go tool counterfeiter -generate -o ./../../../testing/fakes
 
 type AlbumRepository struct {
 	RepositoryInterface AlbumRepoInterface
@@ -93,7 +93,7 @@ func (repo *AlbumRepository) DeleteAlbumById(c *gin.Context, id string) (bool, e
 }
 
 func (repo *AlbumRepository) DeleteSongByIdInAlbum(c *gin.Context, id string) (int64, error) {
-	filter := bson.M{"$pull": bson.M{"songs": bson.M{"$in": id}}}
+	filter := bson.M{"$pull": bson.M{"songs": bson.M{"$in": []string{id}}}}
 	updateResults, err := repo.collection.UpdateMany(c, bson.M{}, filter)
 
 	if err != nil {

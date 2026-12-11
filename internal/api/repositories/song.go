@@ -9,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
-//go:generate go tool counterfeiter -generate
+//go:generate go tool counterfeiter -generate -o ./../../../testing/fakes
 
 type SongRepository struct {
 	RepositoryInterface SongRepoInterface
@@ -81,7 +81,7 @@ func (repo *SongRepository) CreateSong(c *gin.Context, song models.Song) error {
 }
 
 func (repo *SongRepository) DeleteSongById(c *gin.Context, id string) (bool, error) {
-	deleteResult, err := repo.collection.DeleteOne(c, bson.M{"id": id})
+	deleteResult, err := repo.collection.DeleteOne(c, bson.M{"song_id": id})
 
 	if err != nil {
 		return false, err
