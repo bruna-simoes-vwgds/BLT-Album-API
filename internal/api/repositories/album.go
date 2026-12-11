@@ -83,7 +83,7 @@ func (repo *AlbumRepository) CreateAlbum(c *gin.Context, album models.Album) err
 }
 
 func (repo *AlbumRepository) DeleteAlbumById(c *gin.Context, id string) (bool, error) {
-	deleteResult, err := repo.collection.DeleteOne(c, bson.M{"id": id})
+	deleteResult, err := repo.collection.DeleteOne(c, bson.M{"album_id": id})
 
 	if err != nil {
 		return false, err

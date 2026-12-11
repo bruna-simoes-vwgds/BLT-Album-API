@@ -1,9 +1,22 @@
 services:
-  mongodb:
+  mongodb-IT:
     image: mongo:latest
     hostname: mongodb
     ports:
       - "27017:27017"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - db:/data/db
+      - configdb:/data/configdb
+      - mongot:/data/mongot
+    networks:
+      - blt_backend
+
+  mongodb-local:
+    image: mongo:latest
+    hostname: mongodb
+    ports:
+      - "30006:30006"
     volumes:
       - ./init:/docker-entrypoint-initdb.d
       - db:/data/db
@@ -19,7 +32,7 @@ services:
       args:
         - MONGO_URI=mongodb://mongodb:27017/public?directConnection=true
     depends_on:
-      - mongodb
+      - mongodb-IT
     networks:
       - blt_backend
 
@@ -38,4 +51,4 @@ volumes:
   mongot:
 
 networks:
-    blt_backend:
+  blt_backend:
